@@ -2,13 +2,6 @@
 
 A minimal social-media backend: users log in, get a JWT, upload images, and view the image feed.
 
-```
-            HTTPS                    unix socket (/cloudsql/...)
- client ───────────▶ Cloud Run ────────────────────────────────▶ Cloud SQL (Postgres 15)
-  curl             (Flask + gunicorn)
-                   runs as social-api-sa ─────────────────────────▶ GCS bucket (images, private)
-```
-
 | Method | Path           | Auth | Description                                          |
 |--------|----------------|------|------------------------------------------------------|
 | GET    | `/`            | none | Health check                                         |
@@ -145,7 +138,7 @@ gcloud run services logs read social-api --region $REGION --limit 50
 ```
 Console: Cloud Run → social-api → **Logs** / **Metrics**. Watch for cold starts after the service scales to zero.
 
-## Step 7: Clean up (do this! Cloud SQL bills even when idle)
+## Step 7: Clean up
 ```bash
 terraform destroy                 # main stack: Cloud Run, Cloud SQL, bucket, ...
 # Optional: also remove the state bucket (it has force_destroy = false, so empty it first)
